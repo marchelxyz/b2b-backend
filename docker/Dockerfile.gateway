@@ -6,7 +6,7 @@ COPY ./entrypoint/entrypoint.sh /usr/bin/entrypoint.sh
 ENTRYPOINT [ "entrypoint.sh" ]
 CMD ["echo", "!!!!!!!! Container_A is available now !!!!!!!!"]
 
-ARG GOOS
+ARG GOOS=linux
 ENV CGO_ENABLED=0 \
     GOOS=$GOOS \
     GOARCH=amd64 \
@@ -16,7 +16,7 @@ ENV CGO_ENABLED=0 \
     CGO_LDFLAGS="-L/usr/lib -lpthread -lrt -lstdc++ -lm -lc -lgcc -lz " \
     PKG_CONFIG_PATH="/usr/lib/pkgconfig"
 
-ARG APP_PKG_NAME
+ARG APP_PKG_NAME=b2b/m
 WORKDIR /go/src/$APP_PKG_NAME
 COPY ./cmd ./cmd
 COPY ./third_party ./third_party
