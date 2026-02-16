@@ -26,6 +26,7 @@ parser/properties/
 
 #debug
 *.json
+!railway.json
 
 #environment
 *.env
